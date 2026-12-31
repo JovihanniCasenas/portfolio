@@ -100,8 +100,11 @@ export default function Projects() {
   return (
     <div>
       <section id="projects" className="text-2xl font-bold mb-2">
-        Projects
+        Side Projects
       </section>
+      <p className="text-base mb-4">
+        A few personal builds outside of professional platform work.
+      </p>
       <ProjectCards />
     </div>
   )

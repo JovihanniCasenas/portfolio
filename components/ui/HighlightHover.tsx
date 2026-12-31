@@ -1,3 +1,5 @@
+"use client"
+
 import colors from "@/utils/colors"
 
 export default function HighlightHover({

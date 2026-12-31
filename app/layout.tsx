@@ -16,8 +16,9 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "Jovihanni Casenas | Software Engineer",
-  description: "Jovihanni Casenas | Software Engineer Portfolio",
+  title: "Jovihanni Casenas | Platform and Cloud Software Engineer",
+  description:
+    "Jovihanni Casenas | Platform and Cloud Software Engineer — DevOps, Backend, and Infrastructure Portfolio",
 }
 
 export default function RootLayout({

@@ -1,45 +1,8 @@
-"use client"
-
 import { MdEmail } from "react-icons/md"
 import { FaLinkedin, FaGithub } from "react-icons/fa"
+import LaunchIcon from "@mui/icons-material/Launch"
 import HighlightHover from "@/components/ui/HighlightHover"
-import { useSmoothScroll } from "@/hooks/useSmoothScroll"
-import { useIsMobile } from "@/hooks/useIsMobile"
-
-function NavItems() {
-  const { onAnchorClick } = useSmoothScroll({ duration: 800, headerOffset: 0 })
-
-  const items = [
-    { name: "About", link: "#about", id: "about" },
-    {
-      name: "Work Experience",
-      link: "#work-experience",
-      id: "work-experience",
-    },
-    { name: "Projects", link: "#projects", id: "projects" },
-    { name: "Tech Stack", link: "#tech-stack", id: "tech-stack" },
-    {
-      name: "Education and Certifications",
-      link: "#education",
-      id: "education",
-    },
-  ]
-
-  return (
-    <div className="flex flex-col mb-4 mt-6">
-      {items.map((item, index) => (
-        <a
-          key={index}
-          href={item.link}
-          className="mr-4"
-          onClick={onAnchorClick(item.id)}
-        >
-          <HighlightHover>{item.name}</HighlightHover>
-        </a>
-      ))}
-    </div>
-  )
-}
+import colors from "@/utils/colors"
 
 function Contact() {
   const items = [
@@ -74,23 +37,35 @@ function Contact() {
 }
 
 export default function Profile() {
-  const isMobile = useIsMobile()
   return (
-    <>
-      <div
-        className={`flex flex-col justify-between ${isMobile ? "" : "h-full"}`}
-      >
-        <div>
-          <div className={`${isMobile ? "text-4xl" : "text-6xl"} font-bold`}>
-            Jovihanni Casenas
-          </div>
-          <div className={`${isMobile ? "text-xl" : "text-2xl"} mt-4`}>
-            Software Engineer
-          </div>
-        </div>
-        {!isMobile && <NavItems />}
-        <Contact />
+    <div>
+      <div className="text-4xl md:text-6xl font-bold">Jovihanni Casenas</div>
+      <div className="text-xl md:text-2xl mt-4">
+        Platform and Cloud Software Engineer
       </div>
-    </>
+      <div className="text-sm md:text-base mt-1 opacity-70">
+        DevOps · Backend · Infrastructure
+      </div>
+      <div
+        className="inline-block text-xs md:text-sm mt-4 px-3 py-1 rounded-full border"
+        style={{ borderColor: colors.secondary, color: colors.secondary }}
+      >
+        Open to: DevOps, Backend, Platform Engineer roles
+      </div>
+      <div className="text-xs md:text-sm mt-2 opacity-70">
+        Authorized to work in the U.S. without sponsorship
+      </div>
+      <Contact />
+      <a
+        href="/resume.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-4 text-md flex items-center transition-transform hover:scale-103 origin-left"
+        style={{ color: colors.secondary }}
+      >
+        View Full Resume
+        <LaunchIcon className="ml-1" />
+      </a>
+    </div>
   )
 }
